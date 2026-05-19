@@ -9,6 +9,8 @@ ors:
         source_file: ors-api/src/test/files/heidelberg.test.pbf
     profiles:
       driving-car:
+        enabled: false
+      wheelchair:
         enabled: true
 
 ################################################################################

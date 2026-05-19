@@ -15,6 +15,7 @@ public class WheelchairAttributesEncodedValues {
     BooleanEncodedValue suitableEncoder;
     EnumEncodedValue<WheelchairAttributes.Side> sideEncoder;
     BooleanEncodedValue surfaceQualityKnownEncoder;
+    public IntEncodedValue osmWayIdEnc;
 
     public WheelchairAttributesEncodedValues(EncodingManager encodingManager) {
         if(encodingManager.hasEncodedValue(WheelchairSurface.KEY))
@@ -43,6 +44,9 @@ public class WheelchairAttributesEncodedValues {
 
         if(encodingManager.hasEncodedValue(WheelchairSurfaceQualityKnown.KEY))
             surfaceQualityKnownEncoder = encodingManager.getBooleanEncodedValue(WheelchairSurfaceQualityKnown.KEY);
+
+        if(encodingManager.hasEncodedValue(OsmWayId.KEY))
+            osmWayIdEnc = encodingManager.getIntEncodedValue(OsmWayId.KEY);
     }
 
     public WheelchairAttributes getAttributes(IntsRef edgeFlags) {

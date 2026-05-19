@@ -197,9 +197,9 @@ public abstract class WheelchairBaseParser implements TagParser {
         if (way.hasTag(KEY_ORS_SIDEWALK_SIDE)) {
             String side = way.getTag(KEY_ORS_SIDEWALK_SIDE);
             if (side.equals(SW_VAL_LEFT)) {
-                return combine.applyAsInt(center, left);
+                return left > -1 ? left : center;
             } else if (side.equals(SW_VAL_RIGHT)) {
-                return combine.applyAsInt(center, right);
+                return right > -1 ? right : center;
             }
         } else if (hasLeftSidewalk || hasRightSidewalk) {
             return combine.applyAsInt(center, combine.applyAsInt(left, right));
@@ -291,9 +291,9 @@ public abstract class WheelchairBaseParser implements TagParser {
         if (way.hasTag(KEY_ORS_SIDEWALK_SIDE)) {
             String side = way.getTag(KEY_ORS_SIDEWALK_SIDE);
             if (side.equals(SW_VAL_LEFT)) {
-                return center && left;
+                return center || left;
             } else if (side.equals(SW_VAL_RIGHT)) {
-                return center && right;
+                return center || right;
             }
         } else if (hasLeftSidewalk || hasRightSidewalk) {
             return center && left && right;

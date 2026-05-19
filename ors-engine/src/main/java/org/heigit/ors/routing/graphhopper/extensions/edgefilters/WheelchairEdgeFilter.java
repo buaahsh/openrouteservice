@@ -43,6 +43,10 @@ public class WheelchairEdgeFilter implements EdgeFilter {
     @Override
     public boolean accept(EdgeIteratorState iter) {
         attributes = encodedValues.getAttributes(iter.getFlags());
+        int num = encodedValues.osmWayIdEnc.getInt(false, iter.getFlags());
+        if (num == 76911875){
+            LOGGER.error("stop here");
+        }
         LOGGER.debug("edge: " + iter + (attributes.hasValues() ? " suitable: " + attributes.isSuitable() + " surfaceQualityKnown: " + attributes.isSurfaceQualityKnown() : " no wheelchair attributes"));
         return !attributes.hasValues() || !(
                 checkSurfaceType()

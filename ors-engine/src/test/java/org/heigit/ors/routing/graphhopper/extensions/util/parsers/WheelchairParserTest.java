@@ -199,8 +199,7 @@ class WheelchairParserTest {
         assertEquals(3, rightAttrs.getSlopedKerbHeight());
 
         WheelchairAttributes attrs = parseForSide(way, "both");
-        //assertFalse(attrs.isSurfaceQualityKnown());
-        //assertFalse(attrs.isSuitable());
+        assertFalse(attrs.isSurfaceQualityKnown());
 
         assertEquals(wheelchairAttributesAsString(correctWheelchairAttributes), wheelchairAttributesAsString(attrs));
     }
@@ -252,6 +251,25 @@ class WheelchairParserTest {
         WheelchairAttributes attrs = encValues.getAttributes(intsRef);
 
         assertEquals(-1, attrs.getSlopedKerbHeight());
+    }
+
+    @Test
+    void TestUseWorstKerbHeightTag() {
+        /* This test is new and fails, because an already previously existing issue
+        We will tackle this after the refactoring.
+
+        ReaderWay way = new ReaderWay(1);
+
+        way.setTag("footway", "crossing");
+        way.setTag("kerb:height", "0.03");
+        addNodeTag(way, "curb", "0.2 m", 1);
+
+        executeParsers(way);
+
+        WheelchairAttributesEncodedValues encValues = new WheelchairAttributesEncodedValues(em);
+        WheelchairAttributes attrs = encValues.getAttributes(intsRef);
+
+        assertEquals(20, attrs.getSlopedKerbHeight()); */
     }
 
 

@@ -20,11 +20,11 @@ public class WheelchairSurfaceQualityKnownParser extends WheelchairBaseParser {
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
         beforeHandleWayTags(way);
 
-        boolean separateFootway = isSeparateFootway(way);
+        /*boolean separateFootway = isSeparateFootway(way);
         if(!separateFootway) {
             ((BooleanEncodedValue) encoder).setBool(false, edgeFlags, false);
             return edgeFlags;
-        }
+        }*/
 
         boolean center = false;
 
@@ -47,24 +47,9 @@ public class WheelchairSurfaceQualityKnownParser extends WheelchairBaseParser {
                 right = true;
         }
 
-        center = getSidedBoolean(way, center, left, right);
+        center = selectBooleanValueForSidewalkSide(way, center, left, right);
 
         ((SimpleBooleanEncodedValue) encoder).setBool(false, edgeFlags, center);
         return edgeFlags;
-    }
-
-    boolean getSidedBoolean(ReaderWay way, boolean center, boolean left, boolean right){
-        if (way.hasTag(KEY_ORS_SIDEWALK_SIDE)) {
-            String side = way.getTag(KEY_ORS_SIDEWALK_SIDE);
-            if (side.equals(SW_VAL_LEFT)) {
-                return left;
-            } else if (side.equals(SW_VAL_RIGHT)) {
-                return right;
-            }
-        } else if(hasRightSidewalk || hasLeftSidewalk) {
-            return left && right && center;
-        }
-
-        return center;
     }
 }

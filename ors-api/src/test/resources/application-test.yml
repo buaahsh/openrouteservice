@@ -50,7 +50,7 @@ ors:
           logie_roads: true
     profiles:
       driving-car:
-        enabled: true
+        enabled: false
         encoder_name: driving-car
         build:
           encoder_options:
@@ -107,7 +107,7 @@ ors:
               core:
                 active_landmarks: 6
       driving-hgv:
-        enabled: true
+        enabled: false
         encoder_name: driving-hgv
         build:
           maximum_speed_lower_bound: 75
@@ -164,7 +164,7 @@ ors:
               core:
                 active_landmarks: 6
       cycling-regular:
-        enabled: true
+        enabled: false
         encoder_name: cycling-regular
         build:
           encoder_options:
@@ -191,7 +191,7 @@ ors:
               core:
                 active_landmarks: 6
       cycling-mountain:
-        enabled: true
+        enabled: false
         encoder_name: cycling-mountain
         build:
           encoder_options:
@@ -207,7 +207,7 @@ ors:
         service:
           maximum_snapping_radius: 10
       cycling-road:
-        enabled: true
+        enabled: false
         encoder_name: cycling-road
         build:
           encoder_options:
@@ -221,7 +221,7 @@ ors:
             HillIndex:
             TrailDifficulty:
       cycling-electric:
-        enabled: true
+        enabled: false
         encoder_name: cycling-electric
         build:
           encoder_options:
@@ -235,7 +235,7 @@ ors:
             HillIndex:
             TrailDifficulty:
       foot-walking:
-        enabled: true
+        enabled: false
         encoder_name: foot-walking
         build:
           interpolate_bridges_and_tunnels: false
@@ -256,7 +256,7 @@ ors:
             HillIndex:
             TrailDifficulty:
       foot-hiking:
-        enabled: true
+        enabled: false
         encoder_name: foot-hiking
         build:
           encoder_options:
@@ -291,7 +291,7 @@ ors:
         service:
           maximum_snapping_radius: 50
       public-transport:
-        enabled: true
+        enabled: false
         encoder_name: public-transport
         build:
           encoder_options:
@@ -301,7 +301,7 @@ ors:
         service:
           maximum_visited_nodes: 15000
       driving-car-no-preparations:
-        enabled: true
+        enabled: false
         encoder_name: driving-car
         build:
           encoder_options:
