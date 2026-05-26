@@ -76,10 +76,14 @@ class WheelchairParserTest {
     }
 
     void addNodeTag(ReaderWay way, String key, String value, int node) {
-        Map<String, String> tags = new HashMap<>();
-        tags.put(key, value);
-        nodeTags.put(node, tags);
-        way.setTag("ors:node_tags", nodeTags);
+        GHLongObjectHashMap<Map<String, String>> tags = way.getTag("ors:node_tags", new GHLongObjectHashMap<>());
+
+        if(!tags.containsKey(node)){
+            tags.put(node, new HashMap<>());
+        }
+
+        tags.get(node).put(key, value);
+        way.setTag("ors:node_tags", tags);
     }
 
     @Test

@@ -5,6 +5,8 @@ import com.graphhopper.reader.ReaderWay;
 import com.graphhopper.routing.ev.IntEncodedValue;
 import com.graphhopper.routing.ev.WheelchairKerb;
 import com.graphhopper.storage.IntsRef;
+import org.heigit.ors.routing.graphhopper.extensions.WheelchairAttributes;
+import org.heigit.ors.routing.graphhopper.extensions.storages.builders.WheelchairGraphStorageBuilder;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -24,7 +26,14 @@ public class WheelchairKerbHeightParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        beforeHandleWayTags(way);
+        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder(kerbHeightOnlyOnCrossing);
+        WheelchairAttributes at = builder.compute(way);
+
+        if (at.getSlopedKerbHeight() > -1)
+            setInt(edgeFlags, at.getSlopedKerbHeight());
+
+        return edgeFlags;
+        /*beforeHandleWayTags(way);
 
         GHLongObjectHashMap<Map<String, String>> nodeTags = way.getTag("ors:node_tags", new GHLongObjectHashMap<>());
 
@@ -62,7 +71,7 @@ public class WheelchairKerbHeightParser extends WheelchairBaseParser {
         if (finalHeight > -1)
             ((IntEncodedValue) encoder).setInt(false, edgeFlags, finalHeight);
 
-        return edgeFlags;
+        return edgeFlags;*/
     }
 
 

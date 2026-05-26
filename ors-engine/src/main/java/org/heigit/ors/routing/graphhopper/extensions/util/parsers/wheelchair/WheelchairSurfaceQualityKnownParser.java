@@ -5,6 +5,8 @@ import com.graphhopper.routing.ev.BooleanEncodedValue;
 import com.graphhopper.routing.ev.SimpleBooleanEncodedValue;
 import com.graphhopper.routing.ev.WheelchairSurfaceQualityKnown;
 import com.graphhopper.storage.IntsRef;
+import org.heigit.ors.routing.graphhopper.extensions.WheelchairAttributes;
+import org.heigit.ors.routing.graphhopper.extensions.storages.builders.WheelchairGraphStorageBuilder;
 
 import java.util.Arrays;
 import java.util.List;
@@ -18,13 +20,13 @@ public class WheelchairSurfaceQualityKnownParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        beforeHandleWayTags(way);
+        /*beforeHandleWayTags(way);
 
-        /*boolean separateFootway = isSeparateFootway(way);
+        boolean separateFootway = isSeparateFootway(way);
         if(!separateFootway) {
             ((BooleanEncodedValue) encoder).setBool(false, edgeFlags, false);
             return edgeFlags;
-        }*/
+        }
 
         boolean center = false;
 
@@ -47,9 +49,14 @@ public class WheelchairSurfaceQualityKnownParser extends WheelchairBaseParser {
                 right = true;
         }
 
-        center = selectBooleanValueForSidewalkSide(way, center, left, right);
+        center = selectBooleanValueForSidewalkSide(way, center, left, right);*/
 
-        ((SimpleBooleanEncodedValue) encoder).setBool(false, edgeFlags, center);
+        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
+        WheelchairAttributes at = builder.compute(way);
+
+        boolean value = at.isSurfaceQualityKnown();
+
+        ((SimpleBooleanEncodedValue) encoder).setBool(false, edgeFlags, value);
         return edgeFlags;
     }
 }

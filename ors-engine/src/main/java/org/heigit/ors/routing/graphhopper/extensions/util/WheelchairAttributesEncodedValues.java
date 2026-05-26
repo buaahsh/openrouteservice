@@ -51,9 +51,18 @@ public class WheelchairAttributesEncodedValues {
 
     public WheelchairAttributes getAttributes(IntsRef edgeFlags) {
         WheelchairAttributes attrs = new WheelchairAttributes();
-        attrs.setSurfaceType(surfaceEncoder.getInt(false, edgeFlags));
-        attrs.setSmoothnessType(smoothnessEncoder.getInt(false, edgeFlags));
-        attrs.setTrackType(trackTypeEncoder.getInt(false, edgeFlags));
+        int surface = surfaceEncoder.getInt(false, edgeFlags) - 1;
+        if(surface > -1)
+            attrs.setSurfaceType(surface);
+
+        int smoothness = smoothnessEncoder.getInt(false, edgeFlags) - 1;
+        if(smoothness > -1)
+            attrs.setSmoothnessType(smoothness);
+
+        int  trackType = trackTypeEncoder.getInt(false, edgeFlags) - 1;
+        if(trackType > -1)
+            attrs.setTrackType(trackType);
+
         attrs.setSuitable(suitableEncoder.getBool(false, edgeFlags));
         attrs.setSide(sideEncoder.getEnum(false, edgeFlags));
         attrs.setSurfaceQualityKnown(surfaceQualityKnownEncoder.getBool(false, edgeFlags));
@@ -63,13 +72,13 @@ public class WheelchairAttributesEncodedValues {
             attrs.setIncline(incline); // incline is converts to int in WheelchairAttributes, weird that the method takes a double...
         }
 
-        int width = widthEncoder.getInt(false, edgeFlags);
-        if (width > 0) {
+        int width = widthEncoder.getInt(false, edgeFlags) - 1;
+        if (width > 0) { // no idea why we also exclude 0 here, but this was already the previous behavior and changing it to -1 breaks it
             attrs.setWidth(width);
         }
 
-        int kerb = kerbEncoder.getInt(false, edgeFlags);
-        if (kerb > 0) {
+        int kerb = kerbEncoder.getInt(false, edgeFlags) - 1;
+        if (kerb > -1) {
             attrs.setSlopedKerbHeight(kerb);
         }
 

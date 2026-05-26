@@ -206,4 +206,39 @@ public class WheelchairAttributes {
         at.suitable = this.suitable;
         return at;
     }
+
+    public String difference(WheelchairAttributes other) {
+        String diff = "";
+        if(other.getSlopedKerbHeight() != getSlopedKerbHeight())
+            diff += "kerbHeight: " + getSlopedKerbHeight() + " vs "  + other.getSlopedKerbHeight() + "\n";
+
+        if(other.getIncline() != getIncline())
+            diff += "incline: " + getIncline() + " vs " + other.getIncline() + "\n";
+
+        if(other.getWidth() != getWidth())
+            diff += "width: " + getWidth() + " vs " + other.getWidth() + "\n";
+
+        if(other.getTrackType() != getTrackType())
+            diff += "trackType: " + getTrackType() + " vs " + other.getTrackType() + "\n";
+
+        if(other.getSide() != getSide())
+            diff += "side: " + getSide() + " vs " + other.getSide() + "\n";
+
+        if(other.getSmoothnessType() != getSmoothnessType())
+            diff += "smoothness: " + getSmoothnessType() + " vs " + other.getSmoothnessType() + "\n";
+
+        if(other.getSurfaceType() != getSurfaceType())
+            diff += "surfaceType: " + getSurfaceType() + " vs " + other.getSurfaceType() + "\n";
+
+        if(other.isSuitable() != isSuitable())
+            diff += "suitable: " + isSuitable() + " vs " + other.isSuitable() + "\n";
+
+        if(other.isSurfaceQualityKnown() != isSurfaceQualityKnown())
+            diff += "surfaceQualityKnown: " + isSurfaceQualityKnown() + " vs " + other.isSurfaceQualityKnown() + "\n";
+
+        if(other.hasAttributes != hasAttributes)
+            diff += "hasAttributes: " + hasAttributes + " vs " + other.hasAttributes + "\n";
+
+        return diff;
+    }
 }

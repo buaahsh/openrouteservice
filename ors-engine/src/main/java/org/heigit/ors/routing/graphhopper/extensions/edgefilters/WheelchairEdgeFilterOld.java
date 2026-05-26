@@ -26,7 +26,7 @@ public class WheelchairEdgeFilterOld implements EdgeFilter {
     private static final Logger LOGGER = Logger.getLogger(WheelchairEdgeFilterOld.class.getName());
     private final byte[] buffer;
     private final WheelchairAttributesGraphStorage storage;
-    private final WheelchairAttributes attributes;
+    public final WheelchairAttributes attributes;
     private WheelchairParameters params;
 
     public WheelchairEdgeFilterOld(WheelchairParameters params, GraphHopperStorage graphStorage) throws Exception {

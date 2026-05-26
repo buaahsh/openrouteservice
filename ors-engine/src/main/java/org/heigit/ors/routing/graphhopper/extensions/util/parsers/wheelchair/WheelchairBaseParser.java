@@ -55,6 +55,10 @@ public abstract class WheelchairBaseParser implements TagParser {
         detectAndRecordSidewalkSideWithKerb();
     }
 
+    protected void setInt(IntsRef edgeFlags, int value) {
+        ((IntEncodedValue) encoder).setInt(false, edgeFlags, value + 1);
+    }
+
     /**
      * Detect if there are sidewalks stored on the way and if so, mark that these are present
      *
