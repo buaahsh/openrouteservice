@@ -17,22 +17,13 @@ public class WheelchairWidthParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
-        WheelchairAttributes at = builder.compute(way);
-
-        if (at.getWidth() > -1)
-            setInt(edgeFlags, at.getWidth());
-
-        return edgeFlags;
-
-        /*return defaultHandleWayTags(
+        return defaultHandleWayTags(
                 edgeFlags,
                 way,
                 TAG_NAME,
                 this::widthFromTag,
-                false,
                 true // a wider way is better for wheelchair users, therefore the worst value is the smallest one
-        );*/
+        );
     }
 
     private int widthFromTag(String value) {

@@ -307,10 +307,10 @@ public abstract class WheelchairBaseParser implements TagParser {
 
 
     protected IntsRef defaultHandleWayTags(IntsRef edgeFlags, ReaderWay way, String tagName, ToIntFunction<String> tagValueToEncodedValueFunction){
-        return defaultHandleWayTags(edgeFlags, way, tagName, tagValueToEncodedValueFunction, false, false);
+        return defaultHandleWayTags(edgeFlags, way, tagName, tagValueToEncodedValueFunction, false);
     }
 
-    protected IntsRef defaultHandleWayTags(IntsRef edgeFlags, ReaderWay way, String tagName, ToIntFunction<String> tagValueToEncodedValueFunction, boolean addOne, boolean moreIsBetter) {
+    protected IntsRef defaultHandleWayTags(IntsRef edgeFlags, ReaderWay way, String tagName, ToIntFunction<String> tagValueToEncodedValueFunction, boolean moreIsBetter) {
         beforeHandleWayTags(way);
 
         int center = -1;
@@ -332,11 +332,7 @@ public abstract class WheelchairBaseParser implements TagParser {
         // Select based on artificial ors-sidewalk-side tag
         center = selectIntValueForSidewalkSide(way, center, left, right, moreIsBetter);
 
-        if(addOne)
-            center += 1; // Add 1 to the value to ensure the number can be stored as unsigned integer (as -1 is used to indicate unknown value)
-
-        if(center > -1)
-            ((IntEncodedValue) encoder).setInt(false, edgeFlags, center);
+        setInt(edgeFlags, center);
 
         return edgeFlags;
     }

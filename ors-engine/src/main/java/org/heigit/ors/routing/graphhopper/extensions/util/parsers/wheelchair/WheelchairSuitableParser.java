@@ -15,13 +15,7 @@ public class WheelchairSuitableParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
-        WheelchairAttributes at = builder.compute(way);
-
-        boolean value = at.isSuitable();
-        ((BooleanEncodedValue) encoder).setBool(false, edgeFlags, value);
-
-        /*boolean suited = isSeparateFootway(way) || way.hasTag("wheelchair_accessible", true);
+        boolean suited = isSeparateFootway(way) || way.hasTag("wheelchair_accessible", true);
 
         // the sidewalks always imply known suitability
         boolean suitedLeft = true;
@@ -29,7 +23,7 @@ public class WheelchairSuitableParser extends WheelchairBaseParser {
 
         suited = selectBooleanValueForSidewalkSide(way, suited, suitedLeft, suitedRight);
 
-        ((BooleanEncodedValue) encoder).setBool(false, edgeFlags, suited);*/
+        ((BooleanEncodedValue) encoder).setBool(false, edgeFlags, suited);
         return edgeFlags;
     }
 }

@@ -17,14 +17,6 @@ public class WheelchairTrackTypeParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
-        WheelchairAttributes at = builder.compute(way);
-
-        if (at.getTrackType() > -1)
-            setInt(edgeFlags, at.getTrackType());
-
-        return edgeFlags;
-
-        //return defaultHandleWayTags(edgeFlags, way, TAG_NAME, WheelchairTypesEncoder::getTrackType);
+        return defaultHandleWayTags(edgeFlags, way, TAG_NAME, WheelchairTypesEncoder::getTrackType);
     }
 }

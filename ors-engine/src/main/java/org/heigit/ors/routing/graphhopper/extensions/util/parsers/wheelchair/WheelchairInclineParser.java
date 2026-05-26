@@ -17,14 +17,7 @@ public class WheelchairInclineParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
-        WheelchairAttributes at = builder.compute(way);
-
-        if(at.getIncline() > -1)
-            setInt(edgeFlags, at.getIncline());
-
-        return edgeFlags;
-        // return defaultHandleWayTags(edgeFlags, way, TAG_NAME, this::getInclineFromTagValue, true, false);
+        return defaultHandleWayTags(edgeFlags, way, TAG_NAME, this::getInclineFromTagValue, false);
     }
 
     private int getInclineFromTagValue(String inclineValue) {

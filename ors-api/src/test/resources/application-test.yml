@@ -39,7 +39,7 @@ ors:
         preparation:
           methods:
             fastisochrones:
-              enabled: true
+              enabled: false
               threads: 12
               weightings: recommended
               maxcellnodes: 5000
@@ -69,7 +69,7 @@ ors:
                 threads: 1
                 weightings: fastest
               lm:
-                enabled: true
+                enabled: false
                 threads: 1
                 weightings: fastest
                 landmarks: 16

@@ -17,14 +17,6 @@ public class WheelchairSurfaceParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
-        WheelchairAttributes at = builder.compute(way);
-
-        if(at.getSurfaceType() > -1)
-            setInt(edgeFlags, at.getSurfaceType());
-
-        return edgeFlags;
-
-        //return defaultHandleWayTags(edgeFlags, way, TAG_NAME, WheelchairTypesEncoder::getSurfaceType);
+        return defaultHandleWayTags(edgeFlags, way, TAG_NAME, WheelchairTypesEncoder::getSurfaceType);
     }
 }

@@ -26,14 +26,7 @@ public class WheelchairKerbHeightParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder(kerbHeightOnlyOnCrossing);
-        WheelchairAttributes at = builder.compute(way);
-
-        if (at.getSlopedKerbHeight() > -1)
-            setInt(edgeFlags, at.getSlopedKerbHeight());
-
-        return edgeFlags;
-        /*beforeHandleWayTags(way);
+        beforeHandleWayTags(way);
 
         GHLongObjectHashMap<Map<String, String>> nodeTags = way.getTag("ors:node_tags", new GHLongObjectHashMap<>());
 
@@ -68,10 +61,9 @@ public class WheelchairKerbHeightParser extends WheelchairBaseParser {
 
         int finalHeight = selectIntValueForSidewalkSide(way, heightC, heightL, heightR);
 
-        if (finalHeight > -1)
-            ((IntEncodedValue) encoder).setInt(false, edgeFlags, finalHeight);
+        setInt(edgeFlags, finalHeight);
 
-        return edgeFlags;*/
+        return edgeFlags;
     }
 
 

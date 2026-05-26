@@ -17,13 +17,6 @@ public class WheelchairSmoothnessParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
-        WheelchairAttributes at = builder.compute(way);
-
-        if (at.getSmoothnessType() > -1)
-            setInt(edgeFlags, at.getSmoothnessType());
-
-        return edgeFlags;
-        //return defaultHandleWayTags(edgeFlags, way, TAG_NAME, WheelchairTypesEncoder::getSmoothnessType);
+        return defaultHandleWayTags(edgeFlags, way, TAG_NAME, WheelchairTypesEncoder::getSmoothnessType);
     }
 }

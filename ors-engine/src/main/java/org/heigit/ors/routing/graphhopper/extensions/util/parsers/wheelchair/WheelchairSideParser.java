@@ -18,14 +18,7 @@ public class WheelchairSideParser extends WheelchairBaseParser {
 
     @Override
     public IntsRef handleWayTags(IntsRef edgeFlags, ReaderWay way, boolean ferry, IntsRef relationFlags) {
-        WheelchairAttributesBuilder builder = new WheelchairAttributesBuilder();
-        WheelchairAttributes at = builder.compute(way);
-
-        Side value = at.getSide();
-        ((EnumEncodedValue<Side>) encoder).setEnum(false, edgeFlags, value);
-
-        return edgeFlags;
-        /*Side sideProp = Side.UNKNOWN;
+        Side sideProp = Side.UNKNOWN;
 
         if (way.hasTag(KEY_ORS_SIDEWALK_SIDE)) {
             String side = way.getTag(KEY_ORS_SIDEWALK_SIDE);
@@ -37,6 +30,6 @@ public class WheelchairSideParser extends WheelchairBaseParser {
         }
 
         ((EnumEncodedValue<Side>) encoder).setEnum(false, edgeFlags, sideProp);
-        return edgeFlags;*/
+        return edgeFlags;
     }
 }
